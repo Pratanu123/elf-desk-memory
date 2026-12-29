@@ -4,7 +4,9 @@ A Christmas gift planner agent that remembers. It keeps track of the people on y
 
 Built with LangGraph, Redis 8, Postgres, FastAPI and Streamlit.
 
-![Elf Desk: chats, gift sack and long-term memory in the sidebar](docs/app.png)
+**Live demo: https://elf-desk.streamlit.app/** (sign in with a demo email below; if the app is asleep, give it a moment to wake)
+
+![The live app: a new chat that already knows Maya, with the gift sack and long-term memory in the sidebar](docs/app.jpg)
 
 ## How memory works
 
@@ -67,7 +69,7 @@ The demo signs in by email alone, so anyone with the link can use the model key.
 
 ## Try it
 
-Sign in as `noel@example.com` (empty), `holly@example.com` (has history) or `ivy@example.com`.
+On the [live demo](https://elf-desk.streamlit.app/) or your own copy, sign in as `noel@example.com` (empty), `holly@example.com` (has history) or `ivy@example.com`. The demo accounts are shared, so don't type anything private.
 
 1. "My niece Maya is 7 and loves dinosaurs. Keep each gift under 1,500."
 2. "Show me gifts for Maya." then "Add the first one for Maya."
