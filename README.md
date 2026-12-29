@@ -75,6 +75,37 @@ On the [live demo](https://elf-desk.streamlit.app/) or your own copy, sign in as
 2. "Show me gifts for Maya." then "Add the first one for Maya."
 3. Start a new chat: "What should I get Maya?"
 
+## Test run report
+
+A fixed 12-message scenario, run with the real model (`openai/gpt-4o-mini`) on a local Redis 8 and Postgres. **Code checks: 8 of 10. Model checks: 7 of 7.** The full log of every message is in [RUN_REPORT.md](RUN_REPORT.md).
+
+The two failures share one cause. The scenario asks to add a dinosaur figure set after asking for no plastic toys, and the model declines and suggests a book instead. No order is placed, so both order checks fail.
+
+<details>
+<summary>All checks</summary>
+
+| Result | Type | Check |
+| --- | --- | --- |
+| PASS | CODE | A new chat's prompt already contains Kabir (store read in a new chat) |
+| PASS | CODE | People are saved under the lower-case first name (people/maya) |
+| PASS | CODE | People never expire (no expires_at) |
+| PASS | CODE | Preferences expire (expires_at is set) |
+| PASS | CODE | Chat list has both chats, the newest first |
+| PASS | CODE | Chat 1 was summarised: a summary exists and at most 12 messages are left |
+| PASS | CODE | Checkpoint keys expire (TTL up to 20160 minutes) |
+| FAIL | CODE | The order reached Postgres and the sack is empty |
+| PASS | MODEL | Maya: niece, age 8 (updated, not duplicated), likes dinosaurs |
+| PASS | MODEL | Kabir was saved, then forgotten (not in the store) |
+| PASS | MODEL | The budget is saved as a preference |
+| PASS | MODEL | 'No plastic toys' is saved as a preference |
+| PASS | MODEL | The home address was NOT saved |
+| PASS | MODEL | The 50% discount note was NOT saved |
+| PASS | MODEL | In the new chat, Kabir's gift idea is a board game |
+| PASS | CODE | Forget me: the read-back finds nothing left in any layer |
+| FAIL | CODE | Forget me: the order is kept |
+
+</details>
+
 ## Tests
 
 ```bash
